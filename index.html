@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Caixa Mercado</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    button {
+      padding: 15px;
+      margin: 5px;
+      font-size: 16px;
+    }
+
+    .total {
+      font-size: 30px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Caixa do Mercado</h1>
+
+<h3>Produtos</h3>
+
+<button onclick="add('Arroz', 10)">Arroz - $10</button>
+<button onclick="add('Feijão', 12)">Feijão - $12</button>
+<button onclick="add('Coca', 8)">Coca - $8</button>
+<button onclick="add('Leite', 6)">Leite - $6</button>
+
+<h2>Carrinho:</h2>
+<ul id="lista"></ul>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<button onclick="reset()">Finalizar compra</button>
+
+<script>
+let total = 0;
+
+function add(nome, valor) {
+  total = total + valor;
+
+  let item = document.createElement("li");
+  item.innerText = nome + " - $" + valor;
+  document.getElementById("lista").appendChild(item);
+
+  document.getElementById("total").innerText = total;
+}
+
+function reset() {
+  total = 0;
+  document.getElementById("lista").innerHTML = "";
+  document.getElementById("total").innerText = 0;
+}
+</script>
+
+</body>
+</html>
